@@ -26,8 +26,6 @@ Money::Money(const std::initializer_list<unsigned char> &t)
         data[i] = val;
         i--;
     }
-
-    //removeLeadingZeros();
 }
 
 Money::Money(const std::string &t) 
@@ -40,8 +38,6 @@ Money::Money(const std::string &t)
         data[i] = c;
         i--;
     }
-
-    //removeLeadingZeros();
 }
 
 Money::Money(const Money& other) 
@@ -50,8 +46,6 @@ Money::Money(const Money& other)
     for (int i = 0; i < other.len; i++) {
         data[i] = other.data[i];
     }
-
-    //removeLeadingZeros();
 }
 
 Money::Money(Money&& other) noexcept
@@ -66,17 +60,17 @@ Money::~Money() noexcept {
 }
 
 
-unsigned char *Money::getData() const {
+unsigned char *Money::get_data() const {
     return data;
 }
-int Money::getLen() const {
+int Money::get_len() const {
     return len;
 }
-int Money::getCapacity() const {
+int Money::get_capacity() const {
     return capacity;
 }
 
-std::string Money::toString() const {
+std::string Money::to_string() const {
     std::string res = "";
     if (len == 2) res += '0';
     else if (len == 1) res += "0.0";
@@ -87,11 +81,11 @@ std::string Money::toString() const {
         }
         res += data[i];
     }
-    res = removeLeadingZeros(res);
+    res = remove_leading_zeros(res);
     return res;
 }
 
-std::string Money::removeLeadingZeros(const std::string &str) const {
+std::string Money::remove_leading_zeros(const std::string &str) const {
     int leadingZerosAmount = 0;
     for (int i = 0; i < str.length() && str[i] == '0'; i++) {
         leadingZerosAmount++;
@@ -110,7 +104,7 @@ std::string Money::removeLeadingZeros(const std::string &str) const {
 }
 
 std::ostream& operator<<(std::ostream& os, const Money& money){
-    os << money.toString();
+    os << money.to_string();
     return os;
 }
 
@@ -201,7 +195,7 @@ Money Money::subtract(const Money &other) const {
     return res;
 }
 
-Money Money::clone() {
+Money Money::clone() const {
     return Money(*this);
 }
 
