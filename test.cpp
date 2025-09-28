@@ -1,5 +1,4 @@
 #include <gtest/gtest.h>
-#include "solution.h"
 #include "include/money.h"
 
 
